@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For my love</title>
+    <style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        overflow: hidden;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 18%;
+        font-size: 40px;
+    }
+
+    .buttons {
+        margin-top: 30px;
+        position: relative;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ff2e63;
+        color: white;
+        margin-right: 20px;
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #ff2e63;
+        position: absolute;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .message {
+        font-size: 26px;
+        margin-top: 20px;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .heart {
+        position: absolute;
+        top: -10px;
+        font-size: 24px;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<h1 id="question">Love 💕<br>Will you be my Valentine? 😍</h1>
+
+<div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😅</button>
+</div>
+
+<div id="result" class="hidden">
+    <div class="message">I KNEW IT 😌❤️</div>
+    <div class="message">You just made me the happiest man alive 🥹💕</div>
+    <div class="message">You're officially my Valentine now 😎💘</div>
+    <div class="message">Warning: This is a lifetime contract 😂🤝</div>
+    <div class="message">I love you so much, love 🍕❤️</div>
+</div>
+
+<!-- Romantic Music -->
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const result = document.getElementById("result");
+const question = document.getElementById("question");
+const music = document.getElementById("music");
+
+let noSize = 20;
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // Make NO smaller every time
+    noSize -= 2;
+    if (noSize > 8) {
+        noBtn.style.fontSize = noSize + "px";
+        noBtn.style.padding = "5px 10px";
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    question.classList.add("hidden");
+    yesBtn.classList.add("hidden");
+    noBtn.classList.add("hidden");
+    result.classList.remove("hidden");
+
+    music.play();
+
+    // Start falling hearts
+    setInterval(createHeart, 200);
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+</script>
+
+<body>
+    
+</body>
+</html>
